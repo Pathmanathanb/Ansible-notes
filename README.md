@@ -72,3 +72,74 @@ localhost4.localdomain4
 localhost6.localdomain6
 10.0.18.201 master.example.com master
 10.0.18.202 node1.example.com node1
+
+===== PAGE 3 =====
+10.0.18.203 node2.example.com node2
+[root@node1 ~]#
+Task:1:CompletionStatus: Sayantan Podder,Maheshwari, Andrew
+Gorham, Vaikunda Raja,Ramkumar,Vrundavani,divya gora,Vamsi
+Pattipati,AnilKumarRajana,Sivakumar Subramani, Parimal
+Chobe,Gowri Naidu, Daniel Haber, Deepanjan Saha,Gopal,Elizabeth
+Seematy,karanam Mounika,Jemima Williams,Rajaram V, Hemanth Thota
+In Master:
+[root@master ~]# su - student
+[student@master ~]$
+Task:2
+UserAdd:
+Node1:
+[root@node1 ~]# su - devops
+su: user devops does not exist or the user entry does not contain all
+the required fields
+User Creation Command
+[root@node1 ~]# useradd devops
+Verify:
+[root@node1 ~]# cat /etc/passwd | tail -1
+devops:x:1001:1001::/home/devops:/bin/bash
+[root@node1 ~]#
+[root@node1 ~]# su - devops
+[devops@node1 ~]$ exit
+logout
+[root@node1 ~]#
+Node2:
+[root@node2 ~]# su - devops
+su: user devops does not exist or the user entry does not contain all
+the required fields
+
+===== PAGE 4 =====
+[root@node2 ~]# useradd devops
+[root@node2 ~]# cat /etc/passwd | tail -5
+dnsmasq:x:982:981:Dnsmasq DHCP and DNS
+server:/var/lib/dnsmasq:/usr/sbin/nologin
+tcpdump:x:72:72::/:/sbin/nologin
+student:x:1000:1000:student:/home/student:/bin/bash
+xrdp:x:981:980:Unprivileged xrdp user:/run/xrdp:/sbin/nologin
+devops:x:1001:1001::/home/devops:/bin/bash
+[root@node2 ~]# su - devops
+[devops@node2 ~]$ exit
+logout
+[root@node2 ~]#
+05Aug25
+Logging with node1 and node2 using password:
+How to Configure password:
+[root@node1 ~]# passwd devops
+Changing password for user devops.
+New password: redhat
+BAD PASSWORD: The password is shorter than 8 characters
+Retype new password: redhat
+passwd: all authentication tokens updated successfully.
+[root@node1 ~]#
+[root@node2 ~]# passwd devops
+Changing password for user devops.
+New password: redhat
+BAD PASSWORD: The password is shorter than 8 characters
+Retype new password: redhat
+passwd: all authentication tokens updated successfully.
+[root@node2 ~]#
+[student@master ~]$ ssh devops@node1
+devops@node1's password: redhat
+Last failed login: Tue Aug 5 14:17:43 IST 2025 from 10.0.18.201 on
+ssh:notty
+There was 1 failed login attempt since the last successful login.
+Last login: Tue Aug 5 14:12:00 2025
+[devops@node1 ~]$ exit
+
